@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💘 Valentine?</title>
+  <style>
+    :root{
+      --card: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.22);
+      --text: rgba(255,255,255,0.95);
+      --muted: rgba(255,255,255,0.78);
+      --shadow: rgba(0,0,0,0.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at 20% 20%, #ff6aa2 0%, transparent 45%),
+                  radial-gradient(circle at 80% 30%, #8a5cff 0%, transparent 45%),
+                  radial-gradient(circle at 50% 90%, #ff3d6a 0%, transparent 55%),
+                  linear-gradient(135deg, #120018 0%, #0b0b2b 45%, #120018 100%);
+    }
+    .blob{
+      position:absolute; width:420px; height:420px;
+      filter: blur(40px); opacity:0.5; border-radius:50%;
+      animation: float 10s ease-in-out infinite; pointer-events:none;
+    }
+    .b1{background:#ff5ca8; left:-120px; top:-80px;}
+    .b2{background:#7a5cff; right:-140px; top:40px; animation-delay:-3s;}
+    .b3{background:#ff2e63; left:20%; bottom:-180px; animation-delay:-6s;}
+    @keyframes float{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(30px,-20px) scale(1.05);} }
+
+    .hearts{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    .heart{
+      position:absolute; width:18px; height:18px;
+      transform: rotate(45deg);
+      background: rgba(255,255,255,0.85);
+      border-radius: 4px;
+      animation: rise linear infinite;
+      opacity: 0.7;
+    }
+    .heart::before,.heart::after{
+      content:""; position:absolute; width:18px; height:18px;
+      border-radius:50%; background: inherit;
+    }
+    .heart::before{ left:-9px; top:0; }
+    .heart::after{ left:0; top:-9px; }
+    @keyframes rise{
+      from{ transform: translateY(120vh) rotate(45deg) scale(var(--s)); }
+      to{ transform: translateY(-20vh) rotate(45deg) scale(var(--s)); }
+    }
+
+    .card{
+      position:relative;
+      width:min(520px, 92vw);
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px var(--shadow);
+      backdrop-filter: blur(14px);
+      text-align:center;
+    }
+    .tag{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 10px;
+    }
+    h1{ margin:0 0 10px; font-size: clamp(24px, 3.6vw, 36px); }
+    p{ margin:0 0 18px; color: var(--muted); font-size:16px; line-height:1.5; }
+    .question{ font-size: clamp(18px, 2.8vw, 22px); margin:14px 0 18px; font-weight:700; }
+    .btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+    button{
+      border:0; border-radius:14px;
+      padding:12px 18px; font-size:16px; font-weight:800;
+      cursor:pointer; transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      user-select:none;
+    }
+    button:active{ transform: scale(0.98); }
+    .yes{ background: linear-gradient(135deg, #ff4d8d, #ff2e63); color:#fff; box-shadow:0 10px 24px rgba(255,46,99,0.35); }
+    .no{ background: rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.22); }
+    .small{ font-size: 13px; opacity: 0.92; margin-top: 14px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <div class="tag">💘 One question...</div>
+    <h1>Hey ❤️</h1>
+    <p>I made this tiny page just for you.</p>
+
+    <div class="question">Will you be my Valentine?</div>
+
+    <div class="btns">
+      <button class="yes" id="yesBtn">Yes 💖</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="small" id="msg"></div>
+  </div>
+
+  <script>
+    // hearts animation
+    const hearts = document.getElementById("hearts");
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random() * 100;
+      const duration = 6 + Math.random() * 6;
+      const size = 0.6 + Math.random() * 1.6;
+      h.style.left = left + "vw";
+      h.style.animationDuration = duration + "s";
+      h.style.setProperty("--s", size);
+      h.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), duration * 1000);
+    }
+    for(let i=0;i<18;i++) setTimeout(spawnHeart, i*250);
+    setInterval(spawnHeart, 450);
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const msg    = document.getElementById("msg");
+
+    let noCount = 0;
+    const maxNoClicks = 4; // after this, "No" becomes unclickable
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+
+      const lines = [
+        "That’s not correct 😅",
+        "Try again 🙃",
+        "I think you meant YES 😄",
+        "Last chance… 😌",
+        "No is disabled now 😇"
+      ];
+      msg.textContent = lines[Math.min(noCount-1, lines.length-1)];
+
+      // move away only for first few clicks
+      if (noCount <= maxNoClicks) {
+        const x = (Math.random() * 220) - 110;
+        const y = (Math.random() * 140) - 70;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      // disable after too many clicks
+      if (noCount >= maxNoClicks) {
+        noBtn.disabled = true;
+        noBtn.style.opacity = 0.45;
+        noBtn.style.cursor = "not-allowed";
+        noBtn.style.transform = "none";
+      }
+    });
+
+    // YES -> go to second page
+    yesBtn.addEventListener("click", () => {
+      window.location.href = "yes.html";
+    });
+  </script>
+</body>
+</html>
